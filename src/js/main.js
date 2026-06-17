@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const currentUrl = new URL(window.location.href);
             const sidebarAbsoluteUrl = new URL(sidebarPath, currentUrl);
-            const appRootUrl = new URL('../../', sidebarAbsoluteUrl);
+            const appRootUrl = new URL('../../../', sidebarAbsoluteUrl);
 
             const calculateRelativePath = (fromUrl, toUrl) => {
                 if (fromUrl.origin !== toUrl.origin) return toUrl.href;

@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tr.appendChild(tdTime);
 
             // Day cells
-            for (let dayIndex = 1; dayIndex <= 6; dayIndex++) {
+            for (let dayIndex = 1; dayIndex <= 7; dayIndex++) {
                 const td = document.createElement('td');
                 td.dataset.day = dayIndex;
                 td.dataset.time = timeIndex;
@@ -84,14 +84,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     classForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const newClass = {
-            id: Date.now(),
-            name: document.getElementById('class-name').value,
-            day: document.getElementById('class-day').value,
-            time: document.getElementById('class-time').value,
-            room: document.getElementById('class-room').value
-        };
-        classes.push(newClass);
+        const name = document.getElementById('class-name').value;
+        const day = document.getElementById('class-day').value;
+        const startTimeIndex = parseInt(document.getElementById('class-time').value);
+        const room = document.getElementById('class-room').value;
+        const commonId = Date.now();
+
+        // Bloque de 2 horas (agrega dos entradas con el mismo ID para borrarlas juntas)
+        classes.push({
+            id: commonId,
+            name: name,
+            day: day,
+            time: startTimeIndex,
+            room: room
+        });
+
+        if (startTimeIndex + 1 < hours.length) {
+            classes.push({
+                id: commonId,
+                name: name,
+                day: day,
+                time: startTimeIndex + 1,
+                room: room
+            });
+        }
+
         saveClasses();
         modalOverlay.classList.remove('active');
         classForm.reset();
