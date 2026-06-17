@@ -84,18 +84,28 @@
     color: var(--neon-blue);
 }
 
-/* Tools Grid */
-.tools-grid {
+/* Tools & Resource Grids */
+.tools-grid, .resource-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 1rem;
 }
 
-.tool-card {
+.tool-card, .resource-card {
     background: rgba(255, 255, 255, 0.03);
     padding: 1.2rem;
     border-radius: 8px;
     border: 1px solid var(--border);
+    text-decoration: none;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.tool-card:hover, .resource-card:hover {
+    border-color: var(--neon-blue);
+    background: rgba(0, 255, 255, 0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.1);
 }
 
 .tool-icon {
@@ -104,14 +114,15 @@
     display: block;
 }
 
-.tool-card h3 {
+.tool-card h3, .resource-card h3 {
     color: #fff;
     font-size: 0.95rem;
     margin-bottom: 0.3rem;
 }
 
-.tool-card p {
+.tool-card p, .resource-card p {
     font-size: 0.8rem;
+    color: var(--text-muted);
 }
 
 /* Link List */
