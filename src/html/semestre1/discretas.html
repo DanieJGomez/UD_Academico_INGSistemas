@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../../images/brain.svg">
     <title>Matemáticas Discretas - Academica</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/materia.css">
 </head>
 <body>
 
-<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar-container">
     <div class="bar"></div>
     <div class="bar"></div>
     <div class="bar"></div>
@@ -50,12 +49,12 @@
         <section class="subject-section" id="herramientas">
             <h2>Herramientas</h2>
             <div class="section-content tools-grid">
-                <a href="https://web.stanford.edu/class/cs103/tools/truth-table-tool/" target="_blank" class="tool-card">
+                <a href="https://web.stanford.edu/class/cs103/tools/truth-table-tool/" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <span class="tool-icon">📝</span>
                     <h3>Truth Table</h3>
                     <p>Generador y verificador de tablas de verdad.</p>
                 </a>
-                <a href="https://mathworld.wolfram.com/" target="_blank" class="tool-card">
+                <a href="https://mathworld.wolfram.com/" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <span class="tool-icon">🌐</span>
                     <h3>MathWorld</h3>
                     <p>Enciclopedia completa de matemáticas.</p>
@@ -67,8 +66,8 @@
             <h2>Enlaces Útiles</h2>
             <div class="section-content">
                 <ul class="link-list-styled">
-                    <li><a href="https://www.wolframalpha.com" target="_blank">WolframAlpha</a></li>
-                    <li><a href="https://en.wikipedia.org/wiki/Discrete_mathematics" target="_blank">Wiki - Matemática Discreta</a></li>
+                    <li><a href="https://www.wolframalpha.com" target="_blank" rel="noopener noreferrer">WolframAlpha</a></li>
+                    <li><a href="https://en.wikipedia.org/wiki/Discrete_mathematics" target="_blank" rel="noopener noreferrer">Wiki - Matemática Discreta</a></li>
                 </ul>
             </div>
         </section>
@@ -76,9 +75,9 @@
         <!-- Biblioteca de PDFs -->
         <section class="subject-section full-width" id="biblioteca">
             <h2>Biblioteca Digital</h2>
-            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Repositorio de libros, guías y material de estudio en Drive.</p>
+            <p class="biblioteca-note">Repositorio de libros, guías y material de estudio en Drive.</p>
             <div class="pdf-grid">
-                <a href="https://drive.google.com/drive/folders/1ZZVQRY6kbIBDSyLFgnI5menAM2zDNyGJ?usp=drive_link" target="_blank" class="pdf-card">
+                <a href="https://drive.google.com/drive/folders/1A7OO4zEo732iINQWUlbLTTKldJvXzEZd" target="_blank" rel="noopener noreferrer" class="pdf-card">
                     <div class="pdf-icon">📂</div>
                     <div class="pdf-info">
                         <h3>Carpeta de Recursos</h3>
@@ -87,7 +86,7 @@
                     <span class="pdf-view-btn">Acceder</span>
                 </a>
 
-                <a href="https://bibliotecas.udistrital.edu.co" target="_blank" class="pdf-card">
+                <a href="https://bibliotecas.udistrital.edu.co" target="_blank" rel="noopener noreferrer" class="pdf-card">
                     <div class="pdf-icon">🏛️</div>
                     <div class="pdf-info">
                         <h3>Biblioteca UD</h3>
@@ -99,13 +98,13 @@
         </section>
     </div>
 
-    <footer style="margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem;">
+    <footer class="site-footer">
         Hecho por <strong> Ing Daniel Jose Gomez S.</strong>
     </footer>
 </main>
 
 <script>
-    window.sidebarPath = '../../sidebar.html';
+    window.sidebarPath = '../sidebar.html';
 </script>
 <script src="../../js/main.js"></script>
 

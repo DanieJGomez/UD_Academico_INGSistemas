@@ -8,16 +8,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="src/images/brain.svg">
 <title>ING- Academic</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="src/css/style.css">
 <link rel="stylesheet" href="src/css/semestres.css">
 </head> 
 <body>
 
 <!-- HAMBURGER BUTTON -->
-<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar-container">
     <div class="bar"></div>
     <div class="bar"></div>
     <div class="bar"></div>
@@ -44,29 +43,29 @@
     <div class="section-line"></div>
   </div>
   <div class="cards-grid">
-    <a class="card" href="https://drive.google.com/drive/folders/1A7OO4zEo732iINQWUlbLTTKldJvXzEZd?usp=sharing" target="_blank">
+    <a class="card" href="https://drive.google.com/drive/folders/1A7OO4zEo732iINQWUlbLTTKldJvXzEZd" target="_blank" rel="noopener noreferrer">
       <div class="card-icon">📚</div>
       <h3>Biblioteca</h3>
       <p>Espacio de libros y material de apoyo</p>
     </a>
-    <a class="card" href="https://github.com/" target="_blank">
+    <a class="card" href="https://github.com/" target="_blank" rel="noopener noreferrer">
       <div class="card-icon">🐙</div>
       <h3>GitHub</h3>
       <p>Control de versiones</p>
     </a>
-    <a class="card" href="https://roadmap.sh/" target="_blank">
+    <a class="card" href="https://roadmap.sh/" target="_blank" rel="noopener noreferrer">
       <div class="card-icon">🗺️</div> 
       <h3>Roadmap.sh</h3>
       <p>Rutas de aprendizaje</p>
     </a>
-    <a class="card" href="https://bibliotecas.udistrital.edu.co" target="_blank">
+    <a class="card" href="https://bibliotecas.udistrital.edu.co" target="_blank" rel="noopener noreferrer">
       <div class="card-icon">🏛️</div>
       <h3>Biblioteca UD</h3>
       <p>Portal oficial de bibliotecas de la universidad</p>
     </a>
   </div>
 
-  <footer style="margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem;">
+  <footer class="site-footer">
     Hecho por <strong> Ing Daniel Jose Gomez S.</strong>
   </footer>
 </main>

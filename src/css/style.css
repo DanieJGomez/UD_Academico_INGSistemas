@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
 :root {
     --bg: #050508;
     --surface: #0D0D15;
@@ -13,6 +15,11 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+:focus-visible {
+    outline: 2px solid var(--neon-blue);
+    outline-offset: 3px;
+}
 
 body {
     font-family: 'DM Sans', sans-serif;
@@ -65,7 +72,7 @@ body {
 .sidebar-inner {
     display: flex; flex-direction: column;
     min-height: 100%;
-    padding: 1.5rem 0 4rem;
+    padding: 2.5rem 0 4rem;
 }
 
 /* Cabecera */
@@ -82,6 +89,18 @@ body {
     font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
     color: var(--text-muted); padding: 0 1.5rem 0.8rem;
 }
+.sidebar-group .ai-dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.ai-dashboard-title::before {
+    content: '';
+    width: 1.7rem;
+    height: 1.7rem;
+    flex: 0 0 1.7rem;
+    background: url('../images/AI.svg') center / contain no-repeat;
+}
 
 /* Links de Navegación Simple */
 .nav-links { list-style: none; }
@@ -96,11 +115,6 @@ body {
     border-left-color: var(--neon-blue);
 }
 
-.special-link a {
-    color: var(--neon-blue) !important; font-weight: bold;
-    margin-top: 10px; border-top: 1px solid var(--border); padding-top: 15px;
-}
-
 .sidebar-divider { height: 1px; background: var(--border); margin: 1rem 0 2rem; flex-shrink: 0; }
 
 /* Acordeón de IA (Dashboard) */
@@ -109,6 +123,7 @@ body {
     width: 100%; padding: 1rem 1.5rem; background: transparent; border: none;
     display: flex; align-items: center; justify-content: space-between;
     cursor: pointer; color: #eee; transition: 0.3s;
+    font: inherit; text-align: left;
 }
 .accordion-header:hover { background: rgba(255, 255, 255, 0.02); }
 .header-text { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 600; }
@@ -152,7 +167,7 @@ body {
 /* Hamburger Button */
 .menu-toggle {
     position: fixed; top: 20px; left: 20px;
-    z-index: 1002;
+    z-index: 999;
     background: var(--surface);
     border: 1px solid var(--border);
     padding: 12px;
@@ -189,6 +204,21 @@ main {
 }
 .hero h1 em { color: var(--neon-blue); font-style: normal; text-shadow: 0 0 20px var(--neon-glow); }
 .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin-top: 1.5rem; }
+
+/* ── FOOTER ── */
+.site-footer {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Nota introductoria de la biblioteca */
+.biblioteca-note {
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+}
 
 /* Custom Scrollbar for Main */
 ::-webkit-scrollbar { width: 8px; }

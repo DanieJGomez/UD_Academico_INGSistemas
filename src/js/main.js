@@ -5,9 +5,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Toggle Sidebar
     const toggleSidebar = () => {
-        sidebarContainer.classList.toggle('active');
+        const isActive = sidebarContainer.classList.toggle('active');
         sidebarOverlay.classList.toggle('active');
-        document.body.style.overflow = sidebarContainer.classList.contains('active') ? 'hidden' : '';
+        document.body.style.overflow = isActive ? 'hidden' : '';
+        if (menuToggle) menuToggle.setAttribute('aria-expanded', String(isActive));
     };
 
     if (menuToggle) menuToggle.addEventListener('click', toggleSidebar);
@@ -26,8 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const html = await response.text();
             const parser = new DOMParser();
             const doc = parser.parseFromString(html, 'text/html');
-            const sidebarContent = doc.querySelector('.sidebar-inner') || doc.body || doc.documentElement;
-            sidebarContainer.innerHTML = sidebarContent.innerHTML;
+            const sidebarInner = doc.querySelector('.sidebar-inner');
+            const sidebarContent = sidebarInner || doc.body || doc.documentElement;
+            sidebarContainer.innerHTML = sidebarInner ? sidebarInner.outerHTML : sidebarContent.innerHTML;
 
             const currentUrl = new URL(window.location.href);
             const sidebarAbsoluteUrl = new URL(sidebarPath, currentUrl);
@@ -129,13 +131,18 @@ document.addEventListener('DOMContentLoaded', () => {
         headers.forEach(header => {
             header.addEventListener('click', () => {
                 const item = header.parentElement;
-                
+
                 // Close others
                 document.querySelectorAll('.accordion-item').forEach(otherItem => {
-                    if (otherItem !== item) otherItem.classList.remove('active');
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        const otherHeader = otherItem.querySelector('.accordion-header');
+                        if (otherHeader) otherHeader.setAttribute('aria-expanded', 'false');
+                    }
                 });
 
-                item.classList.toggle('active');
+                const isActive = item.classList.toggle('active');
+                header.setAttribute('aria-expanded', String(isActive));
             });
         });
     };
