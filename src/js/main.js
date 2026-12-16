@@ -114,6 +114,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         container.innerHTML = allHtml;
+
+        if (window.location.hash) {
+            const target = document.getElementById(window.location.hash.slice(1));
+            if (target) target.scrollIntoView();
+        }
     };
 
     const init = async () => {
